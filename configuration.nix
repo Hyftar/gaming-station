@@ -99,6 +99,7 @@
     kdePackages.spectacle
     kdePackages.kate
     vim
+    google-chrome
     wget
     curl
     git
