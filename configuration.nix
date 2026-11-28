@@ -22,6 +22,7 @@
     packages = with pkgs; [
       discord
       bolt-launcher
+      prismlauncher
     ];
   };
 
