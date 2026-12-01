@@ -21,8 +21,10 @@
     extraGroups = [ "networkmanager" "wheel" "docker" ];
     packages = with pkgs; [
       discord
-      bolt-launcher
       prismlauncher
+      runelite
+      # Local copy until nixpkgs PR #547255 is merged; then switch to pkgs.jagex-launcher.
+      (callPackage ./pkgs/jagex-launcher/package.nix { })
     ];
   };
 
@@ -67,6 +69,12 @@
 
   programs.firefox.enable = true;
   programs.gamemode.enable = true;
+
+  # Lets the Jagex Launcher start the RuneLite AppImage it downloads.
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
 
   programs.steam = {
     enable = true;
