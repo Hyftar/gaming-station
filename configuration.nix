@@ -133,6 +133,7 @@
     noto-fonts
     noto-fonts-color-emoji
     liberation_ttf
+    fira-code
   ];
 
   # This option defines the first version of NixOS you have installed on this particular machine,
