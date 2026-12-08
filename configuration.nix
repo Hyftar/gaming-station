@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, pkgs-unstable, lib, ... }:
 
 {
   imports = [
@@ -108,15 +108,24 @@
     kdePackages.spectacle
     kdePackages.kate
     vim
-    google-chrome
+    pkgs-unstable.google-chrome
     wget
     curl
     git
-    zed-editor
-    (runCommand "zed-cli-alias" { } "mkdir -p $out/bin && ln -s ${zed-editor}/bin/zeditor $out/bin/zed")
-    vscode
+    pkgs-unstable.zed-editor
+    (runCommand "zed-cli-alias" { } "mkdir -p $out/bin && ln -s ${pkgs-unstable.zed-editor}/bin/zeditor $out/bin/zed")
+    pkgs-unstable.vscode
     tsukimi
   ];
+
+  environment.etc."xdg/autostart/discord-delayed.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Discord (delayed)
+    Icon=discord
+    Exec=sh -c "sleep 8 && exec discord --start-minimized"
+    X-KDE-autostart-phase=2
+  '';
 
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     plasma-browser-integration
