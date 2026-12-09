@@ -107,6 +107,8 @@
     kdePackages.ark
     kdePackages.spectacle
     kdePackages.kate
+    kdePackages.kdepim-addons
+    kdePackages.akonadi-calendar
     vim
     pkgs-unstable.google-chrome
     wget
