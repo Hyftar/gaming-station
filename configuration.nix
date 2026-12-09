@@ -120,7 +120,14 @@
   ];
 
   systemd.packages = [ pkgs-unstable.vicinae ];
-  systemd.user.services.vicinae.wantedBy = [ "graphical-session.target" ];
+  systemd.user.services.vicinae = {
+    wantedBy = [ "graphical-session.target" ];
+    # NixOS gives user services a minimal PATH (coreutils/grep/sed/systemd only),
+    # and Vicinae passes its environment to the apps it launches. Desktop entries
+    # with bare Exec= names (e.g. "systemsettings") then fail with execve ENOENT.
+    environment.PATH = lib.mkForce
+      "/run/wrappers/bin:%h/.nix-profile/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin";
+  };
 
   hardware.uinput.enable = true;
 
