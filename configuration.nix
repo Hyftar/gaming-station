@@ -18,7 +18,7 @@
   users.users."hyftar" = {
     isNormalUser = true;
     description = "Simon Landry";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" "uinput" ];
     packages = with pkgs; [
       discord
       prismlauncher
@@ -116,7 +116,25 @@
     (runCommand "zed-cli-alias" { } "mkdir -p $out/bin && ln -s ${pkgs-unstable.zed-editor}/bin/zeditor $out/bin/zed")
     pkgs-unstable.vscode
     tsukimi
+    pkgs-unstable.vicinae
   ];
+
+  systemd.packages = [ pkgs-unstable.vicinae ];
+  systemd.user.services.vicinae.wantedBy = [ "graphical-session.target" ];
+
+  hardware.uinput.enable = true;
+
+  systemd.user.services.vicinae-shortcut = {
+    description = "Bind Alt+Space to Vicinae in KDE global shortcuts";
+    wantedBy = [ "plasma-kwin_wayland.service" ];
+    before = [ "plasma-kwin_wayland.service" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      kwc=${pkgs.kdePackages.kconfig}/bin/kwriteconfig6
+      $kwc --file kglobalshortcutsrc --group services --group org.kde.krunner.desktop --key _launch "$(printf 'Alt+F2\tSearch')"
+      $kwc --file kglobalshortcutsrc --group services --group vicinae.desktop --key toggle "Alt+Space"
+    '';
+  };
 
   environment.etc."xdg/autostart/discord-delayed.desktop".text = ''
     [Desktop Entry]
