@@ -117,7 +117,6 @@
     pkgs-unstable.zed-editor
     (runCommand "zed-cli-alias" { } "mkdir -p $out/bin && ln -s ${pkgs-unstable.zed-editor}/bin/zeditor $out/bin/zed")
     pkgs-unstable.vscode
-    tsukimi
     pkgs-unstable.vicinae
   ];
 
